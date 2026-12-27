@@ -1,0 +1,168 @@
+body {
+    font-family: fantasy;
+    background-color:rgb(250, 186, 229);
+    color: rgb(6, 6, 7);
+    margin: 3px;
+    padding: 3px;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 220px;
+    background-color: rgb(244, 115, 201);
+    color: rgb(93, 93, 169);
+    padding: 30px 20px;
+}
+
+.logo {
+    margin-bottom: 40px;
+}
+
+
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+nav a {
+    color: #dce5df;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+nav a:hover,
+nav a.active {
+    background-color:rgb(93, 93, 169);
+    color: white;
+}
+
+/* main */
+
+.main-content {
+    flex: 1;
+    padding: 35px;
+}
+
+/* header */
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+/* welcome */
+
+.welcome {
+    margin-bottom: 35px;
+}
+
+.welcome h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color:rgb(93, 93, 169);
+}
+
+/* overvies */
+
+.overview {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.card h3 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.card p {
+    color:rgb(6, 6, 7);
+}
+
+/* todos */
+
+.todos {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.todos li {
+    margin-bottom: 15px;
+}
+
+/* Projects */
+
+.projects {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+#project-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 500px;
+}
+
+#project-form input,
+#project-form select,
+#project-form textarea {
+    padding: 12px;
+    border: 1px solid rgb(230, 190, 220);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+#project-form textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+#project-form button {
+    background-color: rgb(244, 115, 201);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+#project-form button:hover {
+    background-color: rgb(93, 93, 169);
+}
+
+.project-item {
+    background-color: rgb(250, 186, 229);
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.project-item h3 {
+    margin-top: 0;
+}
