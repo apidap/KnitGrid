@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KnitGrid - Projects</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <h2 class="logo">KnitGrid</h2>
+
+            <nav>
+                <a href="index.html">HOME</a>
+                <a href="#" class=active>PROJECTS</a>
+                <a href="#">TOOLS</a>
+                <a href="#">STASH</a>
+                <a href="gallery.html">GALLERY</a>
+            </nav>
+        </aside>
+
+        
+        <main class="main-content">
+
+            <header class="top-header">
+                <p>My Projects</p>
+                <p>Your creative collection</p>
+            </header>
+
+            <section class="welcome">
+                <h1>My Projects</h1>
+                <p>Keep track of everything you're making.</p>
+            </section>
+
+            <section class="projects">
+
+                <h2>Add a new project</h2>
+
+                <form id="project-form">
+
+                    <label for="project-name">Project name</label>
+                    <input
+                        type="text"
+                        id="project-name"
+                        placeholder="e.g. Pink cardigan"
+                        required
+                    >
+
+                    <label for="craft-type">Craft type</label>
+                    <select id="craft-type">
+                        <option value="Knitting">Knitting</option>
+                        <option value="Crochet">Crochet</option>
+                        <option value="Felting">Felting</option>
+                        <option value="Combination">Combination</option>
+                    </select>
+
+                    <label for="project-status">Status</label>
+                    <select id="project-status">
+                        <option value="Planned">Planned</option>
+                        <option value="In progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                    <label for="project-description">Description</label>
+                    <textarea
+                        id="project-description"
+                        placeholder="Write something about your project..."
+                    ></textarea>
+
+                    <button type="submit">Add project</button>
+
+                </form>
+
+            </section>
+
+            <section class="projects">
+                <h2>My Projects</h2>
+                <div id="project-list" class="project-grid"></div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
