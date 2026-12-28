@@ -1,11 +1,20 @@
 console.log("KG is Running!")
 
 let projects = JSON.parse(localStorage.getItem("projects")) || [];
+let rowCount = JSON.parse(localStorage.getItem("rowCount")) || 0;
 
 const projectForm = document.getElementById("project-form");
 const projectList = document.getElementById("project-list");
 const wipsCount = document.getElementById("wips-count");
 const galleryList = document.getElementById("gallery-list");
+
+const rowCounter = document.getElementById("row-count");
+const operationButtons = document.querySelectorAll(".operation");
+
+
+if (rowCounter) {
+    rowCounter.textContent = rowCount;
+}
 
 if (projectForm) {
     projectForm.addEventListener ("submit", function(event) {
@@ -175,7 +184,52 @@ function displayGallery() {
     });
 }
 
-    if (galleryList) {
-        displayGallery();
-    } 
+if (galleryList) {
+    displayGallery();
+ } 
+
+    const toolTabs = document.querySelectorAll(".tool-tab");
+    const toolPanels = document.querySelectorAll(".tool-panel");
+
+    toolTabs.forEach(function(tab) {
+
+        tab.addEventListener("click", function() {
+
+            toolTabs.forEach(function(tab) {
+                tab.classList.remove("active");
+            });
+
+            toolPanels.forEach(function(panel) {
+                panel.classList.remove("active");
+            });
+
+            tab.classList.add("active");
+
+            const selectedTool = tab.dataset.tool;
+
+            document.getElementById(selectedTool).classList.add("active");
+
+        });
+
+    });
+
+        operationButtons.forEach(function(button) {
+        button.addEventListener("click", function() {
+
+            const action =button.dataset.action;
+
+            if (action === "increase") {
+                rowCount++;
+            } else if (action === "decrease") {
+                if (rowCount > 0) {
+                rowCount--;
+                }
+            } else if (action ==="reset") {
+                rowCount = 0;
+            }
+
+            rowCounter.textContent = rowCount;
+            localStorage.setItem("rowCount", JSON.stringify(rowCount))
+        });
+    });
 

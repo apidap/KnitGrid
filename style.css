@@ -313,3 +313,40 @@ nav a.active {
     opacity: 1;
     color: rgb(93, 93, 169);
 }
+
+.tool-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tool-tab {
+    background-color: transparent;
+    border: none;
+    padding: 12px 20px;
+    color: rgb(93, 93, 169);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+.tool-tab.active {
+    background-color: rgb(93, 93, 169);
+    color: white;
+}
+
+.tool-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    min-height: 300px;
+}
+
+.tool-panel {
+    display: none;
+}
+
+.tool-panel.active {
+    display: block;
+}

@@ -37,14 +37,45 @@
 
             <section class="tools-container">
 
-                <div class="tool-card">
-                    <h2>Row Counter</h2>
-                    <p>Keep track of your knitting rows.</p>
+                <div class="tool-tabs">
+                    <button class="tool-tab active" data-tool="row-counter">
+                        Row Counter
+                    </button>
+
+                    <button class="tool-tab" data-tool="pattern-grid">
+                        Pattern Grid
+                    </button>
                 </div>
 
-                <div class="tool-card">
-                    <h2>Pattern Grid</h2>
-                    <p>Create and visualise your own patterns.</p>
+                <div class="tool-content">
+
+                    <div id="row-counter" class="tool-panel active">
+
+                        <h2>Row Counter</h2>
+                        <p>Keep track of your rows.</p>
+
+                        <p>Current row</p>
+                        <p id="row-count">0</p>
+
+                        <button type="button" class="operation" data-action="decrease">
+                            -
+                        </button>
+
+                        <button type="button" class="operation" data-action="increase">
+                            +
+                        </button>
+
+                        <button type="button" class="operation" data-action="reset">
+                            Reset
+                        </button>
+
+                    </div>
+
+                    <div id="pattern-grid" class="tool-panel">
+                        <h2>Pattern Grid</h2>
+                        <p>Create and visualise your own patterns.</p>
+                    </div>
+
                 </div>
 
             </section>
