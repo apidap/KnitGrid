@@ -2,6 +2,7 @@ console.log("KG is Running!")
 
 let projects = JSON.parse(localStorage.getItem("projects")) || [];
 let rowCount = JSON.parse(localStorage.getItem("rowCount")) || 0;
+let savedPatterns = JSON.parse(localStorage.getItem("savedPatterns")) || [];
 
 const projectForm = document.getElementById("project-form");
 const projectList = document.getElementById("project-list");
@@ -11,10 +12,20 @@ const galleryList = document.getElementById("gallery-list");
 const rowCounter = document.getElementById("row-count");
 const operationButtons = document.querySelectorAll(".operation");
 
+const gridRows = document.getElementById("grid-rows");
+const gridColumns = document.getElementById("grid-columns");
+const createGrid = document.getElementById("create-grid");
+const gridContainer = document.getElementById("stitch-grid")
+const columnNumbers = document.getElementById("column-numbers");
+const rowNumbers = document.getElementById("row-numbers");
+const rowNumbersRight = document.getElementById("row-numbers-right");
+const resetGrid = document.getElementById("reset-grid");
+const patternName = document.getElementById("pattern-name");
+const savePattern = document.getElementById("save-pattern");
 
-if (rowCounter) {
-    rowCounter.textContent = rowCount;
-}
+const savedPatternList = document.getElementById("saved-pattern-list");
+
+
 
 if (projectForm) {
     projectForm.addEventListener ("submit", function(event) {
@@ -122,7 +133,7 @@ if (projectList) {
     displayProjects();
 }
 
-
+//gallery
 function displayGallery() {
 
     galleryList.innerHTML = "";
@@ -188,6 +199,8 @@ if (galleryList) {
     displayGallery();
  } 
 
+ //tools-tab
+
     const toolTabs = document.querySelectorAll(".tool-tab");
     const toolPanels = document.querySelectorAll(".tool-panel");
 
@@ -213,23 +226,127 @@ if (galleryList) {
 
     });
 
-        operationButtons.forEach(function(button) {
+//row counter
+if (rowCounter) {
+    rowCounter.textContent = rowCount;
+}
+
+if (rowCounter) {
+    operationButtons.forEach(function(button) {
         button.addEventListener("click", function() {
 
-            const action =button.dataset.action;
+            const action = button.dataset.action;
 
             if (action === "increase") {
                 rowCount++;
             } else if (action === "decrease") {
                 if (rowCount > 0) {
-                rowCount--;
+                    rowCount--;
                 }
-            } else if (action ==="reset") {
+            } else if (action === "reset") {
                 rowCount = 0;
             }
 
             rowCounter.textContent = rowCount;
-            localStorage.setItem("rowCount", JSON.stringify(rowCount))
+            localStorage.setItem("rowCount", JSON.stringify(rowCount));
+
         });
     });
+}
 
+//pattern grid
+if (createGrid) {
+    createGrid.addEventListener("click", function() {
+
+        const rows = Number(gridRows.value);
+        const columns = Number(gridColumns.value);
+
+        gridContainer.innerHTML = "";
+        columnNumbers.innerHTML = "";
+        rowNumbersRight.innerHTML = "";
+
+        gridContainer.style.gridTemplateColumns = `repeat(${columns}, 25px)`;
+        columnNumbers.style.gridTemplateColumns = `repeat(${columns}, 25px)`;
+        rowNumbersRight.style.gridTemplateRows = `repeat(${rows}, 25px)`;
+
+        for (let column = columns; column >= 1; column--) {
+            const number = document.createElement("span");
+            number.textContent = column;
+            columnNumbers.appendChild(number);
+        }
+
+        for (let row = rows; row >= 1; row--) {
+            const number = document.createElement("span");
+            number.textContent = row;
+            rowNumbersRight.appendChild(number);
+        }
+
+        for (let row = 0; row < rows; row++) {
+            for (let column = 0; column < columns; column++) {
+
+                const cell = document.createElement("div");
+                cell.classList.add("grid-cell");
+                gridContainer.appendChild(cell);
+
+            }
+        }
+
+    });
+}
+
+if (resetGrid) {
+    resetGrid.addEventListener("click", function() {
+        gridContainer.innerHTML = "";
+        columnNumbers.innerHTML = "";
+        rowNumbersRight.innerHTML = "";
+    });
+}
+
+if (savePattern) {
+    savePattern.addEventListener("click", function() {
+
+        console.log("Save button clicked!");
+
+        const pattern = {
+            name: patternName.value,
+            rows: Number(gridRows.value),
+            columns: Number(gridColumns.value)
+        };
+
+        console.log("Pattern:", pattern);
+        console.log("Saved patterns:", savedPatterns);
+
+        savedPatterns.push(pattern);
+
+        localStorage.setItem("savedPatterns", JSON.stringify(savedPatterns));
+
+        displaySavedPatterns();
+
+    });
+}
+
+function displaySavedPatterns() {
+
+    savedPatternList.innerHTML = "";
+
+    savedPatterns.forEach(function(pattern, index) {
+
+        const patternCard = document.createElement("div");
+        patternCard.classList.add("saved-pattern-card");
+
+        const patternTitle = document.createElement("h4");
+        patternTitle.textContent = pattern.name;
+
+        const patternDetails = document.createElement("p");
+        patternDetails.textContent = `${pattern.rows} rows × ${pattern.columns} columns`;
+
+        patternCard.appendChild(patternTitle);
+        patternCard.appendChild(patternDetails);
+
+        savedPatternList.appendChild(patternCard);
+
+    });
+
+}
+
+displaySavedPatterns();

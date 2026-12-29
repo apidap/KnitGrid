@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,7 +28,7 @@
 
             <header class="top-header">
                 <p>Tools</p>
-                <p>Your knitting helpers</p>
+                <p>Your handcraft helpers</p>
             </header>
 
             <section class="welcome">
@@ -51,29 +52,94 @@
 
                     <div id="row-counter" class="tool-panel active">
 
-                        <h2>Row Counter</h2>
-                        <p>Keep track of your rows.</p>
+                        <div class="counter-card">
 
-                        <p>Current row</p>
-                        <p id="row-count">0</p>
+                            <h2>Row Counter</h2>
+                            <p>Keep track of your rows.</p>
 
-                        <button type="button" class="operation" data-action="decrease">
-                            -
-                        </button>
+                            <div class="counter-display">
+                                <span>Current row</span>
+                                <p id="row-count">0</p>
+                            </div>
 
-                        <button type="button" class="operation" data-action="increase">
-                            +
-                        </button>
+                            <div class="counter-buttons">
 
-                        <button type="button" class="operation" data-action="reset">
-                            Reset
-                        </button>
+                                <button type="button" class="operation" data-action="decrease">
+                                    -
+                                </button>
+
+                                <button type="button" class="operation" data-action="increase">
+                                    +
+                                </button>
+
+                                <button type="button" class="operation" data-action="reset">
+                                    Reset
+                                </button>
+
+                            </div>
+
+                        </div>
 
                     </div>
 
                     <div id="pattern-grid" class="tool-panel">
+
                         <h2>Pattern Grid</h2>
                         <p>Create and visualise your own patterns.</p>
+
+                    <div class="grid-settings">
+
+                        <div class="grid-field">
+                            <label for="grid-rows">Rows</label>
+                            <input type="number" id="grid-rows" min="1" max="50" value="10">
+                        </div>
+
+                        <div class="grid-field">
+                            <label for="grid-columns">Columns</label>
+                            <input type="number" id="grid-columns" min="1" max="50" value="10">
+                        </div>
+
+                    </div>
+
+                    <div class="grid-field">
+                        <label for="pattern-name">Pattern Name</label>
+                        <input type="text" id="pattern-name" placeholder="e.g. Pink flower">
+                    </div>
+
+                    <div class="grid-actions">
+                        <button type="button" id="create-grid" data-action="make-grid">
+                            Create Grid
+                        </button>
+                        <button type="button" id="save-pattern">
+                            Save Pattern
+                        </button>
+                        <button type="button" id="reset-grid" data-action="remove-grid">
+                            Delete Grid
+                        </button>
+                    </div>
+
+                    <div class="grid-palette"></div>
+
+                    <div class="grid-wrapper">
+                        <div id="stitch-grid"></div>
+                        <div id="row-numbers-right"></div>
+                        <div id="column-numbers"></div>
+                    </div>
+
+                    <div class="saved-patterns">
+                        <h3>My Saved Patterns</h3>
+                        <div id="saved-pattern-list"></div>
+                    </div>
+
+                        <div class="grid-palette">
+                            <!--colors here-->
+                        </div>
+
+                        <div id="stitch-grid">
+                            <!--grid here-->
+                        </div>
+
+                        </div>
                     </div>
 
                 </div>
@@ -81,6 +147,7 @@
             </section>
 
         </main>
+
     </div>
 
     <script src="script.js"></script>
