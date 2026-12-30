@@ -22,7 +22,7 @@ Pattern Grid: Generate custom grids and create multicoloured patterns.
 Saved Patterns: Save, edit and delete pattern templates.
 
 ___________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
-Technologies
+_Technologies_
 
 HTML5
 
@@ -46,7 +46,7 @@ Learning backend development and API integration.
 Adding user authentication and individual accounts.
 
 _______________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
-Running Locally
+_Running Locally_
 
 1. Clone this repository.
 
@@ -55,7 +55,7 @@ Running Locally
 3. Open index.html in your browser, or use the VS Code Live Server extension.
 
 ________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
-Learning Goals
+_Learning Goals_
 
 Through this project, I'm developing practical experience with:
 
@@ -72,4 +72,4 @@ Implementing interactive features and user-facing functionality.
 Version control and project management using Git and GitHub.
 
 ____________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
-Developed as a personal learning project. Continuously evolving as I expand my web development skills.
+_Developed as a personal learning project. Continuously evolving as I expand my skills._
