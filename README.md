@@ -1,10 +1,10 @@
-Knit Grid 🧶
+KnitGrid 🧶
 
 A personal knitting and crochet project manager
 
-Knit Grid is a web application I'm developing as a personal programming project. The idea came from wanting a simple, organised place to manage my crafts projects and materials, track my progress, and design patterns.
+KnitGrid is a web application I'm developing as a personal programming project. The idea came from wanting a simple, organised place to manage my crafts projects and materials, track my progress, and design patterns.
 
-I'm building Knit Grid while developing my skills in web development, particularly HTML, CSS and JavaScript. My goal is to turn the project into a functional application while learning more about frontend development, data management, databases and backend technologies.
+I'm building KnitGrid while developing my skills in web development, particularly HTML, CSS and JavaScript. My goal is to turn the project into a functional application while learning more about frontend development, data management, databases and backend technologies.
 
 _______________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
 _Features_
@@ -15,7 +15,7 @@ Project management: Create, organise and update knitting and crochet projects.
 
 Gallery: Keep track of completed projects.
 
-Row Counter: A simple interactive knitting row counter.
+Row Counter: A simple interactive row counter.
 
 Pattern Grid: Generate custom grids and create multicoloured patterns.
 
@@ -33,7 +33,7 @@ JavaScript
 Browser Local Storage
 
 _______________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
-Knit Grid is an ongoing project. Planned improvements include:
+KnitGrid is an ongoing project. Planned improvements include:
 
 Persisting complete coloured pattern designs.
 
