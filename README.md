@@ -1,0 +1,75 @@
+Knit Grid 🧶
+
+A personal knitting and crochet project manager
+
+Knit Grid is a web application I'm developing as a personal programming project. The idea came from wanting a simple, organised place to manage my crafts projects, track my progress, and design patterns.
+
+I'm building Knit Grid while developing my skills in web development, particularly HTML, CSS and JavaScript. My goal is to turn the project into a functional application while learning more about frontend development, data management, databases and backend technologies.
+
+_______________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+_Features_
+
+Dashboard: An overview of projects and activities.
+
+Project management: Create, organise and update knitting and crochet projects.
+
+Gallery: Keep track of completed projects.
+
+Row Counter: A simple interactive knitting row counter.
+
+Pattern Grid: Generate custom grids and create multicoloured patterns.
+
+Saved Patterns: Save, edit and delete pattern templates.
+
+___________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+Technologies
+
+HTML5
+
+CSS3
+
+JavaScript
+
+Browser Local Storage
+
+_______________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+Knit Grid is an ongoing project. Planned improvements include:
+
+Persisting complete coloured pattern designs.
+
+Expanding the yarn/material stash management and introduce AI supported project planning based on existing materials.
+
+Introducing a database for storing application data.
+
+Learning backend development and API integration.
+
+Adding user authentication and individual accounts.
+
+_______________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+Running Locally
+
+1. Clone this repository.
+
+2. Open the project folder in Visual Studio Code.
+
+3. Open index.html in your browser, or use the VS Code Live Server extension.
+
+________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+Learning Goals
+
+Through this project, I'm developing practical experience with:
+
+Structuring web applications.
+
+Styling responsive and interactive interfaces with CSS.
+
+JavaScript fundamentals, DOM manipulation and event handling.
+
+Managing application data using arrays, objects and Local Storage.
+
+Implementing interactive features and user-facing functionality.
+
+Version control and project management using Git and GitHub.
+
+____________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+Developed as a personal learning project. Continuously evolving as I expand my web development skills.
