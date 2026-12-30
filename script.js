@@ -3,14 +3,19 @@ console.log("KG is Running!")
 let projects = JSON.parse(localStorage.getItem("projects")) || [];
 let rowCount = JSON.parse(localStorage.getItem("rowCount")) || 0;
 let savedPatterns = JSON.parse(localStorage.getItem("savedPatterns")) || [];
+let todos = JSON.parse(localStorage.getItem("todos")) || [];
 let editingPatternIndex = null;
 let selectedColor = null;
+
 
 const projectForm = document.getElementById("project-form");
 const projectList = document.getElementById("project-list");
 const wipsCount = document.getElementById("wips-count");
 const completedCount = document.getElementById("completed-count");
+
 const todoList = document.getElementById("todo-list");
+const todoInput = document.getElementById("to-do");
+const addTodoButton = document.getElementById("add-todo");
 
 const galleryList = document.getElementById("gallery-list");
 
@@ -47,6 +52,88 @@ function updateDashboardCounts() {
     }
 
 }
+
+todos = todos.filter(function(todo) {
+    return !todo.completed;
+});
+
+localStorage.setItem("todos", JSON.stringify(todos));
+
+function displayTodos() {
+
+    todoList.innerHTML = "";
+
+    todos.forEach(function(todo, index) {
+
+        const listItem = document.createElement("li");
+        listItem.textContent = todo.text;
+
+        if (todo.completed) {
+            listItem.classList.add("completed");
+        }
+
+        listItem.addEventListener("click", function() {
+
+            if (todo.completed) {
+                todos.splice(index, 1);
+            } else {
+                todo.completed = true;
+            }
+
+            localStorage.setItem("todos", JSON.stringify(todos));
+
+            displayTodos();
+        });
+
+        todoList.appendChild(listItem);
+    });
+}
+
+
+
+    function addTodo() {
+
+        const taskText = todoInput.value.trim();
+
+        if (taskText === "") {
+            return;
+        }
+
+        const newTodo = {
+            text: taskText,
+            completed: false
+        };
+
+        todos.push(newTodo);
+
+        localStorage.setItem("todos", JSON.stringify(todos));
+
+        todoInput.value = "";
+
+        displayTodos();
+    }
+
+
+    //button
+
+    if (addTodoButton && todoInput && todoList) {
+
+        addTodoButton.addEventListener("click", addTodo);
+
+        //enter-option
+
+        todoInput.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                addTodo();
+            }
+
+        });
+
+        displayTodos();
+    }
+
+
 
 if (projectForm) {
     projectForm.addEventListener ("submit", function(event) {
@@ -361,8 +448,6 @@ if (resetGrid) {
 if (savePattern) {
     savePattern.addEventListener("click", function() {
 
-        console.log("Save button clicked!");
-
         const pattern = {
             name: patternName.value,
             rows: Number(gridRows.value),
@@ -439,9 +524,9 @@ function displaySavedPatterns() {
 displaySavedPatterns();
 
 function loadSavedPattern(index) {
-
     const pattern = savedPatterns[index];
 
+    // pattern details
     patternName.value = pattern.name;
     gridRows.value = pattern.rows;
     gridColumns.value = pattern.columns;
@@ -449,6 +534,17 @@ function loadSavedPattern(index) {
     editingPatternIndex = index;
 
     createGrid.click();
+
+    const cells = document.querySelectorAll("#stitch-grid .grid-cell");
+
+    if (pattern.cells) {
+        pattern.cells.forEach(function(color, index) {
+            if (color && cells[index]) {
+                cells[index].style.backgroundColor = color;
+                cells[index].dataset.color = color;
+            }
+        });
+    }
 }
 
 colorOptions.forEach(function(button) {
