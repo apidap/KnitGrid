@@ -9,6 +9,9 @@ let selectedColor = null;
 const projectForm = document.getElementById("project-form");
 const projectList = document.getElementById("project-list");
 const wipsCount = document.getElementById("wips-count");
+const completedCount = document.getElementById("completed-count");
+const todoList = document.getElementById("todo-list");
+
 const galleryList = document.getElementById("gallery-list");
 
 const rowCounter = document.getElementById("row-count");
@@ -29,6 +32,21 @@ const gridPalette = document.querySelector(".grid-palette");
 const colorOptions = document.querySelectorAll(".color-option");
 
 
+function updateDashboardCounts() {
+
+    if (wipsCount) {
+        wipsCount.textContent = projects.filter(function(project) {
+            return project.status === "In progress";
+        }).length;
+    }
+
+    if (completedCount) {
+        completedCount.textContent = projects.filter(function(project) {
+            return project.status === "Completed";
+        }).length;
+    }
+
+}
 
 if (projectForm) {
     projectForm.addEventListener ("submit", function(event) {
@@ -58,6 +76,7 @@ if (projectForm) {
     });
 
 }
+
 
 function displayProjects() {
     
@@ -101,7 +120,10 @@ function displayProjects() {
         projectStatus.addEventListener("change", function() {
             project.status = projectStatus.value;
 
-            localStorage.setItem("projects", JSON.stringify(projects))
+            localStorage.setItem("projects", JSON.stringify(projects));
+
+            updateDashboardCounts();
+            displayProjects();
         });
 
         const deleteButton = document.createElement("button");
@@ -118,6 +140,8 @@ function displayProjects() {
                 localStorage.setItem("projects", JSON.stringify(projects));
 
                 displayProjects();
+
+                updateDashboardCounts();
             }
         });
 
@@ -135,6 +159,8 @@ function displayProjects() {
 if (projectList) {
     displayProjects();
 }
+
+updateDashboardCounts();
 
 //gallery
 function displayGallery() {

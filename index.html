@@ -3,8 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Knit Grid</title>
+    <title>KnitGrid</title>
     <link rel="stylesheet" href="style.css">
+
+    <!--fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 </head>
 
 <body>
@@ -13,7 +19,7 @@
 
 
         <aside class="sidebar">
-            <h2 class="logo">Knit Grid</h2>
+            <h2 class="logo">KnitGrid</h2>
 
             <nav>
                 <a href="#" class="active">HOME</a>
@@ -28,8 +34,8 @@
 <main class="main-content">
 
     <header class="top-header">
-        <p>Hi Alma</p>
-        <p>Welcome back!</p>
+        <p>Hello!</p>
+        <p>Welcome back</p>
     </header>
 
     <section class="welcome">
@@ -38,34 +44,33 @@
     </section>
 
     <section class="overview">
-
         <div class="card">
             <h3>WIPS</h3>
-            <p>0 works in progress</p>
+            <p id="wips-count">0</p>
         </div>
 
         <div class="card">
             <h3>Completed projects</h3>
-            <p>0 finished works</p>
+            <p id="completed-count">0</p>
         </div>
-
     </section>
 
     <section class="todos">
+
         <h2>Knit to Dos</h2>
 
-        <ul>
-            <li>Make the sleeves</li>
-            <li>Finish sweater</li>
-            <li>Start holiday gifts</li>
-        </ul>
-        <label for="to-do">To do:</label>
+        <ul id="todo-list"> </ul>
+
+        <div class="todo-input">
             <input
                 type="text"
                 id="to-do"
                 placeholder="e.g. Start on gifts"
-                required
             >
+
+            <button id="add-todo">Add</button>
+        </div>
+
     </section>
 
 </main>
