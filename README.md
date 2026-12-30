@@ -2,7 +2,7 @@ Knit Grid 🧶
 
 A personal knitting and crochet project manager
 
-Knit Grid is a web application I'm developing as a personal programming project. The idea came from wanting a simple, organised place to manage my crafts projects, track my progress, and design patterns.
+Knit Grid is a web application I'm developing as a personal programming project. The idea came from wanting a simple, organised place to manage my crafts projects and materials, track my progress, and design patterns.
 
 I'm building Knit Grid while developing my skills in web development, particularly HTML, CSS and JavaScript. My goal is to turn the project into a functional application while learning more about frontend development, data management, databases and backend technologies.
 
