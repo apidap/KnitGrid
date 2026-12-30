@@ -35,13 +35,13 @@ Browser Local Storage
 _______________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
 KnitGrid is an ongoing project. Planned improvements include:
 
-Persisting complete coloured pattern designs.
+Visual improvements and adding photos.
 
 Expanding the yarn/material stash management and introduce AI supported project planning based on existing materials.
 
 Introducing a database for storing application data.
 
-Learning backend development and API integration.
+Backend development and API integration.
 
 Adding user authentication and individual accounts.
 
