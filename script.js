@@ -3,6 +3,8 @@ console.log("KG is Running!")
 let projects = JSON.parse(localStorage.getItem("projects")) || [];
 let rowCount = JSON.parse(localStorage.getItem("rowCount")) || 0;
 let savedPatterns = JSON.parse(localStorage.getItem("savedPatterns")) || [];
+let editingPatternIndex = null;
+let selectedColor = null;
 
 const projectForm = document.getElementById("project-form");
 const projectList = document.getElementById("project-list");
@@ -17,13 +19,14 @@ const gridColumns = document.getElementById("grid-columns");
 const createGrid = document.getElementById("create-grid");
 const gridContainer = document.getElementById("stitch-grid")
 const columnNumbers = document.getElementById("column-numbers");
-const rowNumbers = document.getElementById("row-numbers");
 const rowNumbersRight = document.getElementById("row-numbers-right");
 const resetGrid = document.getElementById("reset-grid");
 const patternName = document.getElementById("pattern-name");
 const savePattern = document.getElementById("save-pattern");
-
 const savedPatternList = document.getElementById("saved-pattern-list");
+
+const gridPalette = document.querySelector(".grid-palette");
+const colorOptions = document.querySelectorAll(".color-option");
 
 
 
@@ -286,10 +289,35 @@ if (createGrid) {
 
                 const cell = document.createElement("div");
                 cell.classList.add("grid-cell");
+
+                cell.addEventListener("click", function() {
+                    if (selectedColor !== null) {
+                        cell.style.backgroundColor = selectedColor;
+                    }
+                });
+
+                cell.addEventListener("click", function() {
+
+                    if (selectedColor === null) {
+                        return;
+                    }
+
+                    if (cell.dataset.color === selectedColor) {
+                        cell.style.backgroundColor = "";
+                        delete cell.dataset.color;
+                    } else {
+                        cell.style.backgroundColor = selectedColor;
+                        cell.dataset.color = selectedColor;
+                    }
+
+                });
+
                 gridContainer.appendChild(cell);
 
             }
         }
+
+        gridPalette.style.display = "flex";
 
     });
 }
@@ -299,6 +327,8 @@ if (resetGrid) {
         gridContainer.innerHTML = "";
         columnNumbers.innerHTML = "";
         rowNumbersRight.innerHTML = "";
+
+        gridPalette.style.display = "none";
     });
 }
 
@@ -310,15 +340,26 @@ if (savePattern) {
         const pattern = {
             name: patternName.value,
             rows: Number(gridRows.value),
-            columns: Number(gridColumns.value)
+            columns: Number(gridColumns.value),
+            cells: Array.from(gridContainer.children).map(function(cell) {
+                return cell.dataset.color || null;
+            })
         };
 
         console.log("Pattern:", pattern);
         console.log("Saved patterns:", savedPatterns);
 
-        savedPatterns.push(pattern);
+        if (editingPatternIndex === null) {
+            savedPatterns.push(pattern);
+        } else {
+            savedPatterns[editingPatternIndex] = pattern;
+        }
 
         localStorage.setItem("savedPatterns", JSON.stringify(savedPatterns));
+
+        editingPatternIndex = null;
+
+        console.log("Saved patterns after editing:", savedPatterns);
 
         displaySavedPatterns();
 
@@ -340,8 +381,28 @@ function displaySavedPatterns() {
         const patternDetails = document.createElement("p");
         patternDetails.textContent = `${pattern.rows} rows × ${pattern.columns} columns`;
 
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "×";
+        deleteButton.classList.add("delete-pattern-button");
+
+        deleteButton.addEventListener("click", function() {
+
+            event.stopPropagation();
+
+            savedPatterns.splice(index, 1);
+
+            localStorage.setItem("savedPatterns", JSON.stringify(savedPatterns));
+
+            displaySavedPatterns();
+        });
+
         patternCard.appendChild(patternTitle);
         patternCard.appendChild(patternDetails);
+        patternCard.appendChild(deleteButton);
+
+        patternCard.addEventListener("click", function() {
+            loadSavedPattern(index);
+        });
 
         savedPatternList.appendChild(patternCard);
 
@@ -350,3 +411,32 @@ function displaySavedPatterns() {
 }
 
 displaySavedPatterns();
+
+function loadSavedPattern(index) {
+
+    const pattern = savedPatterns[index];
+
+    patternName.value = pattern.name;
+    gridRows.value = pattern.rows;
+    gridColumns.value = pattern.columns;
+
+    editingPatternIndex = index;
+
+    createGrid.click();
+}
+
+colorOptions.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        selectedColor = button.dataset.color;
+
+        colorOptions.forEach(function(option) {
+            option.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+    });
+
+});

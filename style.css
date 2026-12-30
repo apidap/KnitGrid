@@ -226,7 +226,7 @@ nav a.active {
     font-weight: normal;
     cursor: pointer;
     padding: 2px 6px;
-    opacity: 0.5;
+    opacity: 1;
     transition: opacity 0.2s, color 0.2s;
 }
 
@@ -415,9 +415,34 @@ nav a.active {
 }
 
 .grid-palette {
+    display: none;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.color-group {
     display: flex;
-    gap: 10px;
-    margin-top: 25px;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.color-option {
+    width: 30px;
+    height: 30px;
+    border: 2px solid rgb(220, 190, 215);
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.color-option:hover {
+    transform: scale(1.12);
+}
+
+.color-option.active {
+    outline: 2px solid rgb(93, 93, 169);
+    outline-offset: 2px;
+    transform: scale(1.1);
 }
 
 #stitch-grid {
@@ -433,6 +458,10 @@ nav a.active {
     background-color: white;
     border: 1px solid rgb(220, 190, 215);
     box-sizing: border-box;
+}
+
+.grid-cell.colored {
+    background-color: rgb(93, 93, 169);
 }
 
 #stitch-grid {
@@ -456,6 +485,7 @@ nav a.active {
     width: fit-content;
     margin: 0;
 }
+
 
 #row-numbers-right {
     grid-column: 2;
@@ -515,5 +545,31 @@ nav a.active {
     font-size: 14px;
 }
 
+.saved-pattern-card {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
 
+.saved-pattern-card:hover {
+    transform: translateY(-3px);
+}
 
+.delete-pattern-button {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 20px;
+    font-weight: normal;
+    cursor: pointer;
+    padding: 2px 6px;
+    opacity: 1;
+    transition: opacity 0.2s, color 0.2s;
+}
+
+.delete-pattern-button:hover {
+    opacity: 1;
+    color: rgb(93, 93, 169);
+}
